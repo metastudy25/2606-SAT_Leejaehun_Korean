@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메타PRO 분석보고서 – 이재훈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-deep: #06122B;
+    --navy-light: #132D54;
+    --gold: #C9A962;
+    --gold-light: #E8D5A3;
+    --gold-dark: #A88B3D;
+    --white: #F8F6F1;
+    --text: #E8E4DC;
+    --text-muted: #9BA3B2;
+    --accent-blue: #3B7DD8;
+    --accent-green: #4CAF7D;
+    --accent-red: #D94E5D;
+    --accent-amber: #E8A838;
+    --card-bg: rgba(19, 45, 84, 0.45);
+    --card-border: rgba(201, 169, 98, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--navy-deep);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === HERO HEADER === */
+  .hero {
+    background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 40%, var(--navy-light) 100%);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--gold);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(201,169,98,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(59,125,216,0.05) 0%, transparent 50%);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .brand-line {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 28px;
+  }
+  .brand-line::before {
+    content: ''; width: 32px; height: 2px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 800; color: var(--white);
+    letter-spacing: -0.5px; margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 15px; color: var(--text-muted); font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .info-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,98,0.12);
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .info-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; margin-bottom: 4px; }
+  .info-value { font-size: 16px; font-weight: 600; color: var(--white); }
+  .info-value.highlight { color: var(--gold); font-size: 22px; font-weight: 700; }
+
+  /* === MAIN CONTENT === */
+  .main { max-width: 900px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  /* Section */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px; padding-bottom: 14px;
+    border-bottom: 1px solid rgba(201,169,98,0.15);
+  }
+  .section-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy-deep); font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--white); }
+
+  /* 5단계 분류 카드 */
+  .meta-5-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    margin-bottom: 28px;
+  }
+  .meta-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 18px 14px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .meta-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .meta-card.확::before { background: var(--accent-green); }
+  .meta-card.찍::before { background: var(--accent-amber); }
+  .meta-card.시::before { background: var(--accent-blue); }
+  .meta-card.실::before { background: var(--accent-red); }
+  .meta-card.모::before { background: #8B5CF6; }
+
+  .meta-card .label {
+    font-size: 22px; font-weight: 900; margin-bottom: 2px;
+  }
+  .meta-card.확 .label { color: var(--accent-green); }
+  .meta-card.찍 .label { color: var(--accent-amber); }
+  .meta-card.시 .label { color: var(--accent-blue); }
+  .meta-card.실 .label { color: var(--accent-red); }
+  .meta-card.모 .label { color: #8B5CF6; }
+
+  .meta-card .count { font-size: 28px; font-weight: 900; color: var(--white); margin: 6px 0 2px; }
+  .meta-card .pct { font-size: 12px; color: var(--text-muted); }
+  .meta-card .desc { font-size: 10px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+
+  /* 도넛 차트 영역 */
+  .chart-row {
+    display: flex; gap: 28px; align-items: center;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 28px; margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .donut-wrap { flex-shrink: 0; }
+  .chart-legend { flex: 1; min-width: 200px; }
+  .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* 점수 지표 */
+  .score-panel {
+    background: linear-gradient(135deg, rgba(201,169,98,0.08), rgba(201,169,98,0.02));
+    border: 1px solid rgba(201,169,98,0.2);
+    border-radius: 14px; padding: 28px; margin-bottom: 28px;
+  }
+  .score-panel-title {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .score-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-bottom: 20px;
+  }
+  .score-item { text-align: center; }
+  .score-name { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .score-val { font-size: 36px; font-weight: 900; }
+  .score-val.raw { color: var(--text); }
+  .score-val.p { color: var(--accent-green); }
+  .score-val.a { color: var(--gold); }
+  .score-unit { font-size: 14px; font-weight: 400; }
+
+  .analysis-box {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px; font-size: 14px; line-height: 1.9;
+    color: var(--text);
+  }
+  .analysis-box strong { color: var(--white); font-weight: 600; }
+
+  /* 약점 분석 */
+  .weakness-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 16px;
+    position: relative;
+  }
+  .weakness-card::before {
+    content: ''; position: absolute; left: 0; top: 16px; bottom: 16px;
+    width: 3px; border-radius: 2px;
+  }
+  .weakness-card.time::before { background: var(--accent-blue); }
+  .weakness-card.mistake::before { background: var(--accent-red); }
+
+  .weakness-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700; padding: 4px 10px;
+    border-radius: 4px; margin-bottom: 12px;
+  }
+  .weakness-card.time .weakness-tag { background: rgba(59,125,216,0.15); color: var(--accent-blue); }
+  .weakness-card.mistake .weakness-tag { background: rgba(217,78,93,0.15); color: var(--accent-red); }
+
+  .weakness-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .weakness-body { font-size: 14px; color: var(--text); line-height: 1.9; }
+  .weakness-body strong { color: var(--white); }
+
+  /* 솔루션 */
+  .solution-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 28px; margin-bottom: 16px;
+    position: relative; overflow: hidden;
+  }
+  .solution-card::after {
+    content: attr(data-num); position: absolute; top: -8px; right: 16px;
+    font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 800;
+    color: rgba(201,169,98,0.06); line-height: 1;
+  }
+  .solution-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 700; color: var(--gold); margin-bottom: 10px;
+    background: rgba(201,169,98,0.1); padding: 5px 12px; border-radius: 4px;
+  }
+  .solution-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .solution-body { font-size: 14px; line-height: 1.9; color: var(--text); }
+  .solution-body strong { color: var(--white); }
+  .solution-step {
+    display: flex; gap: 12px; margin-top: 14px;
+    padding: 14px 16px; background: rgba(255,255,255,0.03);
+    border-radius: 8px; font-size: 13px; line-height: 1.8;
+  }
+  .step-num {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(201,169,98,0.15); color: var(--gold);
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+
+  /* 최종 처방 */
+  .final-box {
+    background: linear-gradient(135deg, rgba(201,169,98,0.12), rgba(201,169,98,0.04));
+    border: 2px solid rgba(201,169,98,0.25);
+    border-radius: 16px; padding: 32px; text-align: center;
+  }
+  .final-icon { font-size: 32px; margin-bottom: 12px; }
+  .final-title { font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 16px; letter-spacing: 1px; }
+  .final-body { font-size: 14px; line-height: 2; color: var(--text); max-width: 700px; margin: 0 auto; }
+  .final-body strong { color: var(--white); font-weight: 600; }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 32px 40px;
+    border-top: 1px solid rgba(201,169,98,0.1);
+    font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+  }
+  .footer-brand { color: var(--gold); font-weight: 600; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; color: #222; }
+    .hero { background: #0B1D3A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .main { padding: 20px; }
+    .meta-5-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero h1 { font-size: 28px; }
+    .main { padding: 24px 20px 60px; }
+    .meta-5-grid { grid-template-columns: repeat(3, 1fr); }
+    .score-row { grid-template-columns: 1fr; gap: 12px; }
+    .chart-row { flex-direction: column; align-items: stretch; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-line">이든관리형학습센터 · META PRO SYSTEM</div>
+    <h1>수능문제 메타인지 <span>분석 보고서</span></h1>
+    <p class="hero-sub">확·찍·시·실·모 5단계 분류 기반 맞춤형 코칭 리포트</p>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">이름</div>
+        <div class="info-value">이재훈</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">학년</div>
+        <div class="info-value">N수</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">과목</div>
+        <div class="info-value">국어 (화법과 작문)</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">대상 시험</div>
+        <div class="info-value">6월 모의평가</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">목표 대학</div>
+        <div class="info-value" style="color:var(--gold)">서울대</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">원점수</div>
+        <div class="info-value highlight">93점</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- SECTION 1: 메타인지 5단계 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">메타인지 5단계 심층 분석 (확·찍·시·실·모)</div>
+    </div>
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:24px; line-height:1.8;">
+      메타인지 분석을 통해 수험생이 '아는 것과 모르는 것'을 정확히 구분하여 실전 리스크를 제거합니다.<br>이재훈 학생의 45문항을 5단계로 분류한 결과입니다.
+    </p>
+
+    <div class="meta-5-grid">
+      <div class="meta-card 확">
+        <div class="label">확</div>
+        <div class="count">42</div>
+        <div class="pct">93.3%</div>
+        <div class="desc">확실히 아는 문제<br>완벽한 내 지식</div>
+      </div>
+      <div class="meta-card 찍">
+        <div class="label">찍</div>
+        <div class="count">0</div>
+        <div class="pct">0%</div>
+        <div class="desc">찍어서 맞춘 문제<br>불안한 지식 없음</div>
+      </div>
+      <div class="meta-card 시">
+        <div class="label">시</div>
+        <div class="count">1</div>
+        <div class="pct">2.2%</div>
+        <div class="desc">시간 부족으로 틀린 문제<br>시간 배분 실패</div>
+      </div>
+      <div class="meta-card 실">
+        <div class="label">실</div>
+        <div class="count">2</div>
+        <div class="pct">4.5%</div>
+        <div class="desc">단순 실수로 틀린 문제<br>발문 오독·판단 오류</div>
+      </div>
+      <div class="meta-card 모">
+        <div class="label">모</div>
+        <div class="count">0</div>
+        <div class="pct">0%</div>
+        <div class="desc">아예 모르는 문제<br>개념 부족 없음</div>
+      </div>
+    </div>
+
+    <!-- 도넛 차트 -->
+    <div class="chart-row">
+      <div class="donut-wrap">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="65" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="22"/>
+          <!-- 확 93.3% -->
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#4CAF7D" stroke-width="22"
+                  stroke-dasharray="381 408.4" stroke-dashoffset="0"
+                  transform="rotate(-90 85 85)" stroke-linecap="round"/>
+          <!-- 시 2.2% -->
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#3B7DD8" stroke-width="22"
+                  stroke-dasharray="9 399.4" stroke-dashoffset="-381"
+                  transform="rotate(-90 85 85)"/>
+          <!-- 실 4.5% -->
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#D94E5D" stroke-width="22"
+                  stroke-dasharray="18.4 390" stroke-dashoffset="-390"
+                  transform="rotate(-90 85 85)"/>
+          <text x="85" y="78" text-anchor="middle" fill="#F8F6F1" font-size="26" font-weight="900" font-family="'Playfair Display',serif">93.3</text>
+          <text x="85" y="98" text-anchor="middle" fill="#9BA3B2" font-size="10" letter-spacing="1.5">% 확실 지식</text>
+        </svg>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4CAF7D"></div><strong style="color:#fff; min-width:24px;">확</strong> 42문항 (93.3%) — 개념과 풀이를 정확히 설명 가능한 완벽한 지식</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8A838"></div><strong style="color:#fff; min-width:24px;">찍</strong> 0문항 (0%) — 요행으로 맞힌 불안한 지식 없음</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3B7DD8"></div><strong style="color:#fff; min-width:24px;">시</strong> 1문항 (2.2%) — 풀 수 있었으나 시간 배분 실패로 놓침</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#D94E5D"></div><strong style="color:#fff; min-width:24px;">실</strong> 2문항 (4.5%) — 발문 오독("문제 잘못 읽기"), 판단 오류 등 인지적 실수</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div><strong style="color:#fff; min-width:24px;">모</strong> 0문항 (0%) — 개념 부족으로 풀지 못한 문항 없음</div>
+      </div>
+    </div>
+
+    <!-- 점수 지표 -->
+    <div class="score-panel">
+      <div class="score-panel-title">💡 메타인지 점수 지표 분석</div>
+      <div class="score-row">
+        <div class="score-item">
+          <div class="score-name">원점수 (표면적 점수)</div>
+          <div class="score-val raw">93<span class="score-unit">점</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-name">P점수 (진짜 내 실력)</div>
+          <div class="score-val p">93<span class="score-unit">점</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-name">메타 A점수 (보완 시)</div>
+          <div class="score-val a">96.5<span class="score-unit">점</span></div>
+        </div>
+      </div>
+      <div class="analysis-box">
+        이재훈 학생은 표면적인 원점수(93점)와 완벽한 내 지식인 P점수(93점)가 일치하는 <strong>최상위권의 압도적인 기본기</strong>를 갖추고 있습니다. '모'나 '찍' 문항이 전혀 없어 지식적인 빈틈은 없으나, <strong>수능 최상위권의 변별을 가르는 '시간 관리(시)'와 '단순 실수(실)'에서만 실점이 발생</strong>하고 있어 이 부분의 교정이 목표 달성의 핵심 키가 될 것입니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 영역별 약점 분석 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">영역별 약점 분석 및 취약 SIGNAL</div>
+    </div>
+
+    <div class="weakness-card time">
+      <div class="weakness-tag">SIGNAL — 시간 압박</div>
+      <div class="weakness-title">① 공통 영역 (독서/문학) : 특정 문항에서의 시간 압박</div>
+      <div class="weakness-body">
+        대부분의 문제를 완벽히 소화(확)하고 있으나, 22번 문항 등에서 <strong>'시간 부족(시)' 시그널</strong>이 감지됩니다. 특정 지문이나 문제에서 시간을 과도하게 지체하여 스스로 조급해지는 경향이 있으며, 이로 인해 후반부 문제 풀이 시 멘탈이 흔들려 실수를 유발하는 원인이 될 수 있습니다.
+      </div>
+    </div>
+
+    <div class="weakness-card mistake">
+      <div class="weakness-tag">SIGNAL — 발문 오독</div>
+      <div class="weakness-title">② 화법과 작문 (35~45번) : 치명적인 '발문 오독' 및 정보 판단 오류</div>
+      <div class="weakness-body">
+        화작 영역에 돌입하는 35번 문항 등에서 스스로 원인을 <strong>"문제 잘못 읽기(눈알 장애)"</strong>라고 표현할 만큼 치명적인 발문 오독 시그널이 뚜렷하게 보입니다. 화법과 작문은 지식보다 '담화 상황 및 참여자의 말하기 방식 파악' 등을 묻기 때문에 정보량이 많습니다. 쫓기듯 풀다 보면 '적절한/적절하지 않은'을 거꾸로 읽거나 선지의 주체와 객체를 뒤바꿔 읽는 실수가 빈번하게 발생하고 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 코칭 솔루션 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">목표 달성(서울대)을 위한 전문가 코칭 솔루션</div>
+    </div>
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:24px; line-height:1.8;">
+      이재훈 학생이 목표로 하는 서울대에 안정적으로 진학하기 위해서는 <strong style="color:var(--white)">현재의 탄탄한 지식(P점수)을 실전에서 100% 발휘할 수 있도록 '실수 통제'와 '시험 운영 루틴'을 극대화</strong>해야 합니다.
+    </p>
+
+    <!-- 솔루션 1 -->
+    <div class="solution-card" data-num="01">
+      <div class="solution-badge">📝 솔루션 1</div>
+      <div class="solution-title">[화법과 작문] 시각적 행동 강령 훈련 — 발문 오독 원천 차단</div>
+      <div class="solution-body">
+        문제를 잘못 읽었다는 것은 단순한 변명이 아니라 <strong>실전 멘탈 관리의 실패</strong>입니다.
+      </div>
+      <div class="solution-step">
+        <div class="step-num">1</div>
+        <div>문제를 읽을 때 반드시 발문의 끝 서술어(예: 가장 적절한 것은?, 적절하지 않은 것은?)에 <strong style="color:#fff">크게 ⭕/❌ 표시를 먼저 치는 시각적 루틴</strong>을 강제화하세요.</div>
+      </div>
+      <div class="solution-step">
+        <div class="step-num">2</div>
+        <div>화작 선지를 눈으로만 빠르게 훑지 말고, <strong style="color:#fff">'주체', '행동', '결과' 단위로 끊어서 사선(/)을 긋고 O/X를 꼼꼼히 판단</strong>하는 기계적인 손놀림 습관을 들여야 판단 오류를 막을 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- 솔루션 2 -->
+    <div class="solution-card" data-num="02">
+      <div class="solution-badge">📝 솔루션 2</div>
+      <div class="solution-title">[시간 관리] '시(시간 부족)'를 없애는 타임어택 및 스킵(Skip) 전략</div>
+      <div class="solution-body">
+        시간이 부족하여 찍는 상황이 발생한다는 것은 <strong>시험 과정에서 막히는 문제에 집착하여 멘탈이 무너지는 돌발 행동</strong>이 있음을 의미합니다.
+      </div>
+      <div class="solution-step">
+        <div class="step-num">1</div>
+        <div>모르는 문제나 선지가 2개 남아 헷갈릴 때는 과감하게 별표(★)를 치고 우선 다음 문제로 넘어가는 <strong style="color:#fff">'스킵(Skip) 훈련'</strong>을 하십시오.</div>
+      </div>
+      <div class="solution-step">
+        <div class="step-num">2</div>
+        <div>화작 ➔ 문학 ➔ 독서 등 자신에게 가장 잘 맞는 <strong style="color:#fff">문제 풀이 순서와 영역별 제한 시간 마지노선을 설정</strong>하고, 타이머를 맞추어 그 시간을 넘기면 무조건 다음 지문으로 넘어가는 연습을 반복해야 합니다.</div>
+      </div>
+    </div>
+
+    <!-- 솔루션 3 -->
+    <div class="solution-card" data-num="03">
+      <div class="solution-badge">📝 솔루션 3</div>
+      <div class="solution-title">실전 모의고사 중심의 '메타 A+' 달성 훈련</div>
+      <div class="solution-body">
+        이미 개념 학습은 완성 단계(P점수 93점)이므로, 새로운 개념 인강을 듣기보다는 <strong>실전 모의고사 풀이를 통한 '시험 운영 스킬(메타 A점수 영역)' 보완에 100% 집중</strong>하십시오.
+      </div>
+      <div class="solution-step">
+        <div class="step-num">✦</div>
+        <div>일주일에 최소 2회 이상의 실전 모의고사를 수능과 동일한 시간에 풀고, 오답 노트를 넘어선 <strong style="color:#fff">'실수 노트'</strong>를 작성하여 자신이 어떤 상황(예: 시간이 5분 남았을 때, 긴 지문을 읽었을 때)에서 발문을 잘못 읽는지 스스로의 메타인지를 높여야 합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 최종 처방 -->
+  <section class="section">
+    <div class="final-box">
+      <div class="final-icon">💡</div>
+      <div class="final-title">최 종 처 방</div>
+      <div class="final-body">
+        현재 이재훈 학생은 서울대 진학을 위한 <strong>최상위권의 강력한 잠재력</strong>을 이미 갖추고 있습니다.<br><br>
+        남은 기간 동안 지식의 양을 늘리는 것보다,<br>
+        <strong>어이없는 실수(실)와 시간 부족(시)이라는 '시험의 리스크'를 제거</strong>하는<br>
+        파이널 실전 멘탈 관리 훈련에 전념하시기 바랍니다.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">이든관리형학습센터</span> · META PRO SYSTEM &nbsp;|&nbsp; 미사강변대로 80 그린프라자 7층 &nbsp;|&nbsp; 문의 010-8442-2817
+</footer>
+
+</body>
+</html>
